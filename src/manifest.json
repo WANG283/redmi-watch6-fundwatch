@@ -1,0 +1,32 @@
+{
+  "package": "com.wang283.watchfund",
+  "name": "基金估值",
+  "icon": "/common/logo.png",
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "minAPILevel": 1,
+  "deviceTypeList": [
+    "watch"
+  ],
+  "features": [
+    {
+      "name": "system.fetch"
+    },
+    {
+      "name": "system.storage"
+    }
+  ],
+  "config": {
+    "logLevel": "log",
+    "designWidth": 432
+  },
+  "router": {
+    "entry": "index",
+    "pages": {
+      "index": "pages/index/index"
+    }
+  },
+  "display": {
+    "backgroundColor": "#000000"
+  }
+}
