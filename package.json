@@ -1,0 +1,13 @@
+{
+  "name": "redmi-watch6-fundwatch",
+  "version": "1.0.0",
+  "description": "在 Redmi Watch 6 上看基金今日估值的 Vela 快应用：手表直连天天基金公开估值接口，红涨绿跌、一屏看完自选组合，支持 eSIM 版手表独立联网刷新。",
+  "scripts": {
+    "build": "aiot build",
+    "release": "aiot release",
+    "watch": "aiot watch"
+  },
+  "devDependencies": {
+    "@aiot-toolkit/aiot": "^2.0.0"
+  }
+}
