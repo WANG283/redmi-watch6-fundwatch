@@ -1,0 +1,59 @@
+<template>
+  <div class="page">
+    <text class="title">我的基金</text>
+    <list class="list">
+      <list-item type="fund" for="f in funds" class="item">
+        <div class="col">
+          <text class="name">{{ f.name }}</text>
+          <text class="code">{{ f.code }} · {{ f.time }}</text>
+        </div>
+        <text class="pct {{ f.up ? 'up' : 'down' }}">{{ f.pct }}</text>
+      </list-item>
+    </list>
+    <text class="btn" onclick="refresh">刷新估值</text>
+    <text class="tip">{{ status }}</text>
+  </div>
+</template>
+<style>
+  .page { flex-direction: column; width: 432px; height: 514px; background-color: #000; padding: 28px; }
+  .title { color: #fff; font-size: 38px; margin-bottom: 16px; }
+  .list { flex: 1; }
+  .item { flex-direction: row; justify-content: space-between; align-items: center; padding: 14px 0; }
+  .name { color: #fff; font-size: 28px; }
+  .code { color: #8a8a8a; font-size: 22px; }
+  .pct { font-size: 34px; }
+  .up { color: #ff453a; } .down { color: #30d158; }
+  .btn { height: 68px; border-radius: 34px; background-color: #0a84ff; color: #fff; font-size: 30px; text-align: center; }
+  .tip { color: #8a8a8a; font-size: 22px; text-align: center; margin-top: 10px; }
+</style>
+<script>
+import fetch from "@system.fetch"
+import storage from "@system.storage"
+const DEFAULT_CODES = ["022431", "016665", "008887", "025833"]
+export default {
+  private: { funds: [], status: "点刷新获取今日估值" },
+  onInit() { this.refresh() },
+  refresh() {
+    this.status = "刷新中…"
+    const jobs = DEFAULT_CODES.map(code => new Promise(resolve => {
+      fetch.fetch({
+        url: "https://fundgz.1234567.com.cn/js/" + code + ".js",
+        responseType: "text",
+        success: res => {
+          try {
+            const d = JSON.parse(res.data.match(/jsonpgz\((.*)\)/)[1])
+            resolve({ code, name: d.name, time: d.gztime.slice(11, 16),
+                      pct: (parseFloat(d.gszzl) >= 0 ? "+" : "") + d.gszzl + "%",
+                      up: parseFloat(d.gszzl) >= 0 })
+          } catch (e) { resolve(null) }
+        },
+        fail: () => resolve(null)
+      })
+    }))
+    Promise.all(jobs).then(list => {
+      this.funds = list.filter(Boolean)
+      this.status = this.funds.length ? "估值仅供参考，以公布净值为准" : "网络不可用，请检查手表联网"
+    })
+  }
+}
+</script>
